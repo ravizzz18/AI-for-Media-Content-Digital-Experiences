@@ -173,8 +173,18 @@ app.post("/api/tagging", (request, response) => {
   response.json({ tags: extractTags(text) });
 });
 
+app.post("/api/ai/tags", (request, response) => {
+  const { text } = request.body;
+  response.json({ tags: extractTags(text) });
+});
+
 app.get("/api/discovery", (request, response) => {
   const ideas = discoverContent(request.query.topic);
+  response.json({ ideas });
+});
+
+app.post("/api/discovery", (request, response) => {
+  const ideas = discoverContent(request.body?.topic);
   response.json({ ideas });
 });
 
